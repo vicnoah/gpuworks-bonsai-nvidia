@@ -56,8 +56,9 @@ bash <(curl -fsSL https://dl.gpuworks.ai/get.sh) --quiet
 
 ```text
 ghcr.io/vicnoah/gpuworks-bonsai-nvidia:prism-b12220-cuda12.8
-digest: sha256:f6b51000df7dcd07c11721d2b8ded61bb853fe538c147b50adc92b5b86821315
 大小: 约 2.61 GB（镜像层），bin: llama-server build 12220 / commit 41c86f7d6
+
+> digest 会随每次 Actions 构建更新；以 GHCR 页面或 `docker buildx imagetools inspect ghcr.io/vicnoah/gpuworks-bonsai-nvidia:prism-b12220-cuda12.8` 输出为准。
 ```
 
 仓库和 GHCR 包均为 **public**，GPUWorks 节点可免密拉取。
