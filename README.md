@@ -56,13 +56,15 @@ bash <(curl -fsSL https://dl.gpuworks.ai/get.sh) --quiet
 
 ```text
 ghcr.io/vicnoah/gpuworks-bonsai-nvidia:prism-b12220-cuda12.8
-digest: sha256:b3ae36ea992d5efb307a518c747d936e82a52c4a3c1c455c31e41c05d407afca
+digest: sha256:f6b51000df7dcd07c11721d2b8ded61bb853fe538c147b50adc92b5b86821315
 大小: 约 2.61 GB（镜像层），bin: llama-server build 12220 / commit 41c86f7d6
 ```
 
 仓库和 GHCR 包均为 **public**，GPUWorks 节点可免密拉取。
 
 **自动构建**：`.github/workflows/build-push.yml` 在 push 到 `main`、打 `v*` tag 或手动 `workflow_dispatch` 时，自动构建并推送到 GHCR。默认 CUDA 12.8；手动触发时可选 CUDA 12.4。Actions 会生成 `prism-b12220-cuda12.8`、`latest` 和 commit SHA 标签。
+
+首次推送前，需要在 GHCR 包设置页 **Manage Actions access → Add Repository** 关联 `vicnoah/gpuworks-bonsai-nvidia`，并把角色设为 **Write**；否则 `GITHUB_TOKEN` 会报 `permission_denied: write_package`。当前已完成该关联，工作流已跑通。
 
 > 注：GitHub 没有提供修改包可见性的 REST API，包可见性只能在 GitHub 网页的包设置中调整。
 
